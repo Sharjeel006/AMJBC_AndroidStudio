@@ -131,16 +131,16 @@ class CalendarWiz : Fragment() {
         val js = """
             (function() {
                 try {
-                    var enforceFullWidth = function() {
+                    var enforceLayout = function() {
                         var style = document.getElementById('full-width-edge-style');
                         if (!style) {
                             style = document.createElement('style');
                             style.id = 'full-width-edge-style';
                             style.type = 'text/css';
-                            style.innerHTML = '* { box-sizing: border-box !important; } html, body, #sites-canvas, .sites-canvas, .sites-page-main, div[role="main"], section, main, iframe, div, article { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; max-width: 100vw !important; width: 100% !important; }';
+                            style.innerHTML = '* { box-sizing: border-box !important; } html, body { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; padding-top: 10px !important; max-width: 100vw !important; width: 100% !important; } #sites-canvas, .sites-canvas, .sites-page-main, div[role="main"], section, main, article { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; max-width: 100vw !important; width: 100% !important; } iframe { width: 100% !important; min-height: 720px !important; }';
                             (document.head || document.documentElement).appendChild(style);
                         }
-                        var elements = document.querySelectorAll('div, section, main, iframe, article, body');
+                        var elements = document.querySelectorAll('div, section, main, article, body');
                         for (var i = 0; i < elements.length; i++) {
                             var el = elements[i];
                             el.style.setProperty('margin-left', '0px', 'important');
@@ -150,14 +150,24 @@ class CalendarWiz : Fragment() {
                             el.style.setProperty('max-width', '100vw', 'important');
                             el.style.setProperty('width', '100%', 'important');
                         }
+                        var iframes = document.getElementsByTagName('iframe');
+                        for (var j = 0; j < iframes.length; j++) {
+                            var frame = iframes[j];
+                            frame.style.setProperty('width', '100%', 'important');
+                            frame.style.setProperty('min-height', '720px', 'important');
+                            if (frame.parentElement) {
+                                frame.parentElement.style.setProperty('min-height', '720px', 'important');
+                                frame.parentElement.style.setProperty('height', 'auto', 'important');
+                            }
+                        }
                     };
 
-                    enforceFullWidth();
+                    enforceLayout();
                     if (!window.__fullWidthObserver) {
                         window.__fullWidthObserver = true;
-                        setInterval(enforceFullWidth, 400);
+                        setInterval(enforceLayout, 400);
                         if (window.MutationObserver) {
-                            var observer = new MutationObserver(enforceFullWidth);
+                            var observer = new MutationObserver(enforceLayout);
                             observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
                         }
                     }
