@@ -29,7 +29,7 @@
                     android:id="@+id/tv_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ramadan"
+                    android:text="Ramadhan"
                     android:textColor="#0F4E36"
                     android:textSize="24sp"
                     android:textStyle="bold"
@@ -137,7 +137,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/tv_hero_day_count"
-                        tools:text="12 Ramadan 1448 AH" />
+                        tools:text="12 Ramadhan 1448 AH" />
 
                     <!-- Inner Cards Row -->
                     <LinearLayout
@@ -502,7 +502,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/iv_countdown_moon"
-                        tools:text="RAMADAN 1448 BEGINS IN" />
+                        tools:text="RAMADHAN 1448 BEGINS IN" />
 
                     <LinearLayout
                         android:id="@+id/ll_countdown_number_container"
@@ -623,7 +623,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Notify me when Ramadan is confirmed"
+                                android:text="Notify me when Ramadhan is confirmed"
                                 android:textColor="#64748B"
                                 android:textSize="11sp" />
                         </LinearLayout>

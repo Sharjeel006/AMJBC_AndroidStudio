@@ -213,14 +213,14 @@ class RamazanFragment : Fragment() {
                 } else {
                     withContext(Dispatchers.Main) {
                         pbLoading.visibility = View.GONE
-                        Toast.makeText(context, "Failed to load Ramadan data", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Failed to load Ramadhan data", Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
-                Log.e("RamazanFragment", "Network error loading Ramadan schedule", e)
+                Log.e("RamazanFragment", "Network error loading Ramadhan schedule", e)
                 withContext(Dispatchers.Main) {
                     pbLoading.visibility = View.GONE
-                    Toast.makeText(context, "Network error loading Ramadan schedule", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Network error loading Ramadhan schedule", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -245,7 +245,7 @@ class RamazanFragment : Fragment() {
             val hijrahDate = HijrahDate.from(startDate)
             val hijriYear = hijrahDate.get(java.time.temporal.ChronoField.YEAR)
 
-            tvCountdownHeader.text = "RAMADAN $hijriYear BEGINS IN"
+            tvCountdownHeader.text = "RAMADHAN $hijriYear BEGINS IN"
 
             if (daysUntil > 0) {
                 tvCountdownNumber.text = daysUntil.toString()
@@ -253,7 +253,7 @@ class RamazanFragment : Fragment() {
                 tvCountdownNumber.text = "0"
             } else {
                 tvCountdownNumber.text = Math.abs(daysUntil).toString()
-                tvCountdownHeader.text = "RAMADAN $hijriYear COMPLETED"
+                tvCountdownHeader.text = "RAMADHAN $hijriYear COMPLETED"
             }
 
             val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
