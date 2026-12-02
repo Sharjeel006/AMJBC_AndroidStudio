@@ -137,16 +137,14 @@ class CalendarWiz : Fragment() {
                             style = document.createElement('style');
                             style.id = 'full-width-edge-style';
                             style.type = 'text/css';
-                            style.innerHTML = '* { box-sizing: border-box !important; } html, body { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; padding-top: 10px !important; max-width: 100vw !important; width: 100% !important; } #sites-canvas, .sites-canvas, .sites-page-main, div[role="main"], section, main, article { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; max-width: 100vw !important; width: 100% !important; } iframe { width: 100% !important; min-height: 720px !important; }';
+                            style.innerHTML = '* { box-sizing: border-box !important; } html, body { margin: 0 !important; padding: 0 !important; max-width: 100vw !important; width: 100% !important; } #sites-canvas, .sites-canvas, .sites-page-main, div[role="main"], section, main, article { margin: 0 !important; padding: 0 !important; max-width: 100vw !important; width: 100% !important; } iframe { width: 100% !important; min-height: 720px !important; }';
                             (document.head || document.documentElement).appendChild(style);
                         }
-                        var elements = document.querySelectorAll('div, section, main, article, body');
+                        var elements = document.querySelectorAll('div, section, main, article, body, html');
                         for (var i = 0; i < elements.length; i++) {
                             var el = elements[i];
-                            el.style.setProperty('margin-left', '0px', 'important');
-                            el.style.setProperty('margin-right', '0px', 'important');
-                            el.style.setProperty('padding-left', '0px', 'important');
-                            el.style.setProperty('padding-right', '0px', 'important');
+                            el.style.setProperty('margin', '0px', 'important');
+                            el.style.setProperty('padding', '0px', 'important');
                             el.style.setProperty('max-width', '100vw', 'important');
                             el.style.setProperty('width', '100%', 'important');
                         }
