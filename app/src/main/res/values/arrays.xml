@@ -2,13 +2,13 @@
 <resources>
     
     <string-array name="listArray">
-        <item>Ansaar</item>
+        <item>Ansar</item>
         <item>Khuddam</item>
         <item>Lajna</item>
     </string-array>
     
      <string-array name="listValues">
-        <item>Ansaar</item>
+        <item>Ansar</item>
         <item>Khuddam</item>
         <item>Lajna</item>
     </string-array>
@@ -37,8 +37,9 @@
     </string-array>
 
     <string-array name="lajna_status">
-        <item>Independent Income</item>
-        <item>Pocket Money</item>
+        <item>Earning Member</item>
+        <item>Non-Earning Member</item>
+        <item>Nasirat</item>
     </string-array>
     
 </resources>

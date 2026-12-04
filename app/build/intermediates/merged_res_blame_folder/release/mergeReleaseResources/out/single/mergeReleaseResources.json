@@ -92,10 +92,6 @@
         "source": "C:\\Users\\Sharjeel\\.gradle\\daemon\\8.10.2\\com.local.amjbc.app-main-45:\\drawable-hdpi\\ic_alarm_3.png"
     },
     {
-        "merged": "com.local.amjbc.app-release-44:/layout_custom_dialog.xml.flat",
-        "source": "com.local.amjbc.app-main-45:/layout/custom_dialog.xml"
-    },
-    {
         "merged": "C:\\Users\\Sharjeel\\.gradle\\daemon\\8.10.2\\com.local.amjbc.app-release-44:\\layout_custom_dialog_event_added.xml.flat",
         "source": "C:\\Users\\Sharjeel\\.gradle\\daemon\\8.10.2\\com.local.amjbc.app-main-45:\\layout\\custom_dialog_event_added.xml"
     },
@@ -350,6 +346,10 @@
     {
         "merged": "C:\\Users\\Sharjeel\\.gradle\\daemon\\8.10.2\\com.local.amjbc.app-release-44:\\anim_hyperspaceout.xml.flat",
         "source": "C:\\Users\\Sharjeel\\.gradle\\daemon\\8.10.2\\com.local.amjbc.app-main-45:\\anim\\hyperspaceout.xml"
+    },
+    {
+        "merged": "com.local.amjbc.app-release-44:/layout_fragment_chanda_calc.xml.flat",
+        "source": "com.local.amjbc.app-main-45:/layout/fragment_chanda_calc.xml"
     },
     {
         "merged": "C:\\Users\\Sharjeel\\.gradle\\daemon\\8.10.2\\com.local.amjbc.app-release-44:\\layout_activity_main2.xml.flat",

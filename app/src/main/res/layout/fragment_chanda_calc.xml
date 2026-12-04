@@ -257,7 +257,7 @@
                                 android:background="@drawable/bg_tab_selected"
                                 android:gravity="center"
                                 android:paddingVertical="8dp"
-                                android:text="Ansaar"
+                                android:text="Ansar"
                                 android:textColor="#0F4E36"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />

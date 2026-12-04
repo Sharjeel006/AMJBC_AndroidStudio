@@ -8,20 +8,11 @@
     <string name="dot">_</string>
     <string name="chanda_info_moosi" formatted="false">Moosian can contribute from 10% to 33% of income however 10% is minimum.</string>
 
-    <string name="chanda_info_Ansar">Ansar chanda rates are as below: \n
-    - Membership - 1% (minimum is $18 and for non-earning members) \n
-    - Ijtima - 1.5%  of monthly income once a year ($2.25 minimum for non earning) \n
-    - Ishat - $5 per year</string>
+    <string name="chanda_info_Ansar">Ansarullah chanda rates (Fiscal Year: Nov 1 – Oct 31):\n- Membership rate: $30 / year\n- Ijtema rate: $20 / year</string>
 
+    <string name="chanda_info_Khuddam">Khuddam chanda rates:\nFor earning members:\n- Membership: 1% of annual income\n- Ijtema: 0.33% of annual income\n\nFor non-earning members:\n- Membership: $6/month ($72 annual)\n- Ijtema: $4/month ($48 annual)</string>
 
-
-    <string name="chanda_info_Khuddam">Khuddam chanda rates are as below: \n
-    - Membership - 1% (minimum is $36 and for non-earning members) \n
-    - Ijtima -  2.5% of monthly income once a year (minimum is $30 and for non-earning members)</string>
-
-    <string name="chanda_info_Lajna"> Lajna chanda rates are as below: \n
-    - Membership - 1% (minimum is $24 and for non-earning members) \n
-    - Ijtima - $24</string>
+    <string name="chanda_info_Lajna">Lajna &amp; Nasirat chanda rates:\n- Membership (Earning): 1% of annual income\n- Membership (Non-Earning): $30.00 / year\n- Lajna Ijtema\': $45.00 / year\n- Lajna Isha\'at: $5.00 / year\n- Nasirat Membership: $15.00 / year\n- Nasirat Ijtema\': $15.00 / year</string>
 
 
     <item name="key_1" type="id" />
@@ -33,13 +24,13 @@
 
     <string-array name="majalis">
         <item>Khudaam only</item>
-        <item>Ansaar only</item>
+        <item>Ansar only</item>
         <item>Itfal only</item>
         <item>Lajna only</item>
         <item>Nasirat only</item>
         <item>Khudaam and Ansaar</item>
         <item>Khudaam and Itfal</item>
-        <item>Khudaam, Ansaar and Itfal</item>
+        <item>Khudaam, Ansar and Itfal</item>
         <item>Lajna and Nasirat</item>
         <item>Everyone</item>
     </string-array>

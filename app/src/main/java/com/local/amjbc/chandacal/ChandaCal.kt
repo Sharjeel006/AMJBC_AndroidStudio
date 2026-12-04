@@ -410,45 +410,70 @@ class ChandaCal : Fragment() {
         if (moosi) {
             chanda_main = income * wasiyyateRate
             aam!!.text = "Chanda Wasiyyat"
-            tvMainFormula?.text = "1/10 of income"
+            val wasiyyatPctStr = when {
+                wasiyyateRate >= 0.33 -> "1/3 (33.3%) of income"
+                wasiyyateRate >= 0.25 -> "1/4 (25%) of income"
+                wasiyyateRate >= 0.20 -> "1/5 (20%) of income"
+                wasiyyateRate >= 0.166 -> "1/6 (16.6%) of income"
+                wasiyyateRate >= 0.142 -> "1/7 (14.3%) of income"
+                wasiyyateRate >= 0.125 -> "1/8 (12.5%) of income"
+                wasiyyateRate >= 0.111 -> "1/9 (11.1%) of income"
+                else -> "1/10 (10%) of income"
+            }
+            tvMainFormula?.text = wasiyyatPctStr
         } else {
             chanda_main = income / 16.0
             aam!!.text = "Chanda Aam"
-            tvMainFormula?.text = "1/16 of income"
+            tvMainFormula?.text = "1/16 (6.25%) of annual income"
         }
 
         chanda_jsalana = income / 120.0
 
         var annualAux = 0.0
-        val monthlyIncome = income / 12.0
-
         val normalizedOrg = if (org == "Khudaam") "Khuddam" else (org ?: "Ansaar")
 
         when (normalizedOrg) {
             "Ansaar" -> {
-                annualAux += Math.max(income * 0.01, 36.0)
-                annualAux += Math.max(monthlyIncome * 0.025, 24.0)
-                annualAux += 10.0
-                tvAuxFormula?.text = "1% of income · min $36"
+                // Image 1: Fiscal Year Nov 1 – Oct 31, Membership: $30/yr, Ijtema: $20/yr
+                annualAux = 30.0 + 20.0
+                tvAuxFormula?.text = "$30 Membership + $20 Ijtema ($50/yr)"
             }
             "Khuddam" -> {
-                if (incomeStatus == "Earner") {
-                    annualAux += Math.max(income * 0.01, 36.0)
-                    annualAux += Math.max(monthlyIncome * 0.025, 30.0)
+                // Image 2:
+                // Earning: Membership = 1% of annual income, Ijtema = 0.33% of annual income
+                // Non-Earning: Membership = $6/mo ($72/yr), Ijtema = $4/mo ($48/yr)
+                if (incomeStatus.contains("Earner") && !incomeStatus.contains("Non")) {
+                    val membership = income * 0.01
+                    val ijtema = income * 0.0033
+                    annualAux = membership + ijtema
+                    tvAuxFormula?.text = "1% Membership + 0.33% Ijtema"
                 } else {
-                    annualAux += 36.0 + 30.0
+                    val membership = 72.0
+                    val ijtema = 48.0
+                    annualAux = membership + ijtema
+                    tvAuxFormula?.text = "$72/yr Membership + $48/yr Ijtema ($10/mo)"
                 }
-                tvAuxFormula?.text = "1% of income · min $36"
             }
             "Lajna" -> {
-                if (incomeStatus == "Independent Income") {
-                    annualAux += Math.max(income * 0.01, 24.0)
-                    annualAux += 24.0
-                } else {
-                    annualAux += Math.max(income * 0.01, 12.0)
-                    annualAux += 12.0
+                // Image 3:
+                // Earning: Membership = 1% of annual income, Ijtema = $45/yr, Isha'at = $5/yr
+                // Non-Earning: Membership = $30/yr, Ijtema = $45/yr, Isha'at = $5/yr
+                // Nasirat: Membership = $15/yr, Ijtema = $15/yr
+                when {
+                    incomeStatus == "Nasirat" -> {
+                        annualAux = 15.0 + 15.0
+                        tvAuxFormula?.text = "$15 Membership + $15 Ijtema ($30/yr)"
+                    }
+                    incomeStatus.contains("Earning Member") || incomeStatus.contains("Independent") || incomeStatus == "Earner" -> {
+                        val membership = income * 0.01
+                        annualAux = membership + 45.0 + 5.0
+                        tvAuxFormula?.text = "1% Membership + $45 Ijtema + $5 Isha'at"
+                    }
+                    else -> {
+                        annualAux = 30.0 + 45.0 + 5.0
+                        tvAuxFormula?.text = "$30 Membership + $45 Ijtema + $5 Isha'at ($80/yr)"
+                    }
                 }
-                tvAuxFormula?.text = "1% of income · min $24"
             }
         }
 

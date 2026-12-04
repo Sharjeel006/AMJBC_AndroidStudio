@@ -10,8 +10,8 @@ android {
         applicationId "com.local.amjbc"
         minSdkVersion 28
         targetSdkVersion 36
-        versionCode 203
-        versionName "20.3"
+        versionCode 205
+        versionName "20.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:versionCode="203"
-    android:versionName="20.3">
+    android:versionCode="205"
+    android:versionName="20.5">
 
     <!-- Essential Permissions Needed for Core App Functionality -->
     <uses-permission android:name="android.permission.INTERNET" />
