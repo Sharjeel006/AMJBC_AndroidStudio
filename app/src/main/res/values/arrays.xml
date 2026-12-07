@@ -31,8 +31,13 @@
         <item>1/3 (33.3%)</item>
     </string-array>
 
+    <string-array name="ansar_status">
+        <item>Earning Member</item>
+        <item>Non-Earning Member</item>
+    </string-array>
+
     <string-array name="khuddam_status">
-        <item>Earner</item>
+        <item>Earning Member</item>
         <item>Student/Non-Earner</item>
     </string-array>
 

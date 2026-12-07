@@ -143,6 +143,9 @@
   <component name="ChangeListManager">
     <list default="true" id="96649f8a-0eb1-4b99-b8a0-cb7cb277b949" name="Default Changelist" comment="V20 with kotlin">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/local/amjbc/chandacal/ChandaCal.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/local/amjbc/chandacal/ChandaCal.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values/arrays.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/arrays.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -155,7 +158,7 @@
   <component name="CodeInsightWorkspaceSettings">
     <option name="optimizeImportsOnTheFly" value="true" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[PhysicalDevice::serial=RFCW81J2SQY]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -1009,12 +1012,12 @@
       <map>
         <entry key="com.local.amjbc">
           <value>
-            <CheckInfo lastCheckTimestamp="1796401097526" />
+            <CheckInfo lastCheckTimestamp="1796668471231" />
           </value>
         </entry>
         <entry key="com.local.amjbc.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1796401097524" />
+            <CheckInfo lastCheckTimestamp="1796668471236" />
           </value>
         </entry>
       </map>

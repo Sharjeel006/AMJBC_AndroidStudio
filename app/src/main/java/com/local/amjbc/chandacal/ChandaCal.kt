@@ -434,15 +434,18 @@ class ChandaCal : Fragment() {
 
         when (normalizedOrg) {
             "Ansaar" -> {
-                // Image 1: Fiscal Year Nov 1 – Oct 31, Membership: $30/yr, Ijtema: $20/yr
-                annualAux = 30.0 + 20.0
-                tvAuxFormula?.text = "$30 Membership + $20 Ijtema ($50/yr)"
+                val isEarner = (incomeStatus.contains("Earning") || incomeStatus == "Earner") && !incomeStatus.contains("Non")
+                if (isEarner) {
+                    annualAux = 30.0 + 20.0
+                    tvAuxFormula?.text = "$30 Membership + $20 Ijtema ($50/yr)"
+                } else {
+                    annualAux = 36.0 + 24.0 + 10.0
+                    tvAuxFormula?.text = "$36 Membership + $24 Ijtema + $10 Ishaat ($70/yr)"
+                }
             }
             "Khuddam" -> {
-                // Image 2:
-                // Earning: Membership = 1% of annual income, Ijtema = 0.33% of annual income
-                // Non-Earning: Membership = $6/mo ($72/yr), Ijtema = $4/mo ($48/yr)
-                if (incomeStatus.contains("Earner") && !incomeStatus.contains("Non")) {
+                val isEarner = (incomeStatus.contains("Earning") || incomeStatus == "Earner") && !incomeStatus.contains("Non")
+                if (isEarner) {
                     val membership = income * 0.01
                     val ijtema = income * 0.0033
                     annualAux = membership + ijtema
@@ -455,23 +458,19 @@ class ChandaCal : Fragment() {
                 }
             }
             "Lajna" -> {
-                // Image 3:
-                // Earning: Membership = 1% of annual income, Ijtema = $45/yr, Isha'at = $5/yr
-                // Non-Earning: Membership = $30/yr, Ijtema = $45/yr, Isha'at = $5/yr
-                // Nasirat: Membership = $15/yr, Ijtema = $15/yr
                 when {
                     incomeStatus == "Nasirat" -> {
                         annualAux = 15.0 + 15.0
                         tvAuxFormula?.text = "$15 Membership + $15 Ijtema ($30/yr)"
                     }
-                    incomeStatus.contains("Earning Member") || incomeStatus.contains("Independent") || incomeStatus == "Earner" -> {
+                    (incomeStatus.contains("Earning") || incomeStatus.contains("Independent") || incomeStatus == "Earner") && !incomeStatus.contains("Non") -> {
                         val membership = income * 0.01
                         annualAux = membership + 45.0 + 5.0
-                        tvAuxFormula?.text = "1% Membership + $45 Ijtema + $5 Isha'at"
+                        tvAuxFormula?.text = "1% Membership + $45 Ijtema + $5 Ishaat"
                     }
                     else -> {
                         annualAux = 30.0 + 45.0 + 5.0
-                        tvAuxFormula?.text = "$30 Membership + $45 Ijtema + $5 Isha'at ($80/yr)"
+                        tvAuxFormula?.text = "$30 Membership + $45 Ijtema + $5 Ishaat ($80/yr)"
                     }
                 }
             }
@@ -506,7 +505,10 @@ class ChandaCal : Fragment() {
 
         when (normalizedOrg) {
             "Ansaar" -> {
-                llIncomeStatus?.visibility = View.GONE
+                llIncomeStatus?.visibility = View.VISIBLE
+                val adapter = ArrayAdapter.createFromResource(requireActivity(), R.array.ansar_status, android.R.layout.simple_spinner_item)
+                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                spIncomeStatus?.adapter = adapter
             }
             "Khuddam" -> {
                 llIncomeStatus?.visibility = View.VISIBLE

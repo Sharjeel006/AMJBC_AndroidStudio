@@ -8,7 +8,7 @@
     <string name="dot">_</string>
     <string name="chanda_info_moosi" formatted="false">Moosian can contribute from 10% to 33% of income however 10% is minimum.</string>
 
-    <string name="chanda_info_Ansar">Ansarullah chanda rates (Fiscal Year: Nov 1 – Oct 31):\n- Membership rate: $30 / year\n- Ijtema rate: $20 / year</string>
+    <string name="chanda_info_Ansar">Ansarullah chanda rates (Fiscal Year: Nov 1 – Oct 31):\n- Earning Members:\n  • Membership rate: $30 / year\n  • Ijtema rate: $20 / year\n- Non-Earning Members:\n  • Membership rate: $36 / year\n  • Ijtema rate: $24 / year\n  • Ishaat rate: $10 / year</string>
 
     <string name="chanda_info_Khuddam">Khuddam chanda rates:\nFor earning members:\n- Membership: 1% of annual income\n- Ijtema: 0.33% of annual income\n\nFor non-earning members:\n- Membership: $6/month ($72 annual)\n- Ijtema: $4/month ($48 annual)</string>
 
