@@ -3,6 +3,7 @@ package com.local.amjbc
 import android.app.Activity
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Paint
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
@@ -20,6 +21,7 @@ class NamazAdapter(
 
     private val reminderManager = PrayerReminderManager(context)
     var activePrayerName: String = ""
+    var isFriday: Boolean = false
 
     fun setActivePrayer(prayerName: String) {
         activePrayerName = prayerName
@@ -42,23 +44,48 @@ class NamazAdapter(
         namaztext?.text = prayerName
         timingtext?.text = prayerTime
 
-        val isEnabled = reminderManager.isReminderEnabled(prayerName)
-        alarmSubtitle?.text = if (isEnabled) "Alarm 15 min before" else "Alarm off"
+        val isDhuhrOnFriday = isFriday && prayerName.equals("Dhuhr", ignoreCase = true)
 
-        reminderToggle?.setOnCheckedChangeListener(null)
-        reminderToggle?.isChecked = isEnabled
-        reminderToggle?.setOnCheckedChangeListener { _, isChecked ->
-            reminderManager.setReminderEnabled(prayerName, isChecked)
-            alarmSubtitle?.text = if (isChecked) "Alarm 15 min before" else "Alarm off"
-            if (isChecked) {
-                reminderManager.scheduleReminder(prayerName, prayerTime)
-            } else {
-                reminderManager.cancelReminder(prayerName)
+        if (isDhuhrOnFriday) {
+            namaztext?.paintFlags = namaztext!!.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+            timingtext?.paintFlags = timingtext!!.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+
+            namaztext?.setTextColor(Color.parseColor("#94A3B8"))
+            timingtext?.setTextColor(Color.parseColor("#94A3B8"))
+
+            alarmSubtitle?.text = "Replaced by Jumu'ah"
+            alarmSubtitle?.setTextColor(Color.parseColor("#94A3B8"))
+
+            reminderToggle?.setOnCheckedChangeListener(null)
+            reminderToggle?.isChecked = false
+            reminderToggle?.isEnabled = false
+        } else {
+            namaztext?.paintFlags = namaztext!!.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+            timingtext?.paintFlags = timingtext!!.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+
+            namaztext?.setTextColor(Color.parseColor("#0F4E36"))
+            timingtext?.setTextColor(Color.parseColor("#0F4E36"))
+
+            val isEnabled = reminderManager.isReminderEnabled(prayerName)
+            alarmSubtitle?.text = if (isEnabled) "Alarm 15 min before" else "Alarm off"
+            alarmSubtitle?.setTextColor(Color.parseColor("#64748B"))
+
+            reminderToggle?.isEnabled = true
+            reminderToggle?.setOnCheckedChangeListener(null)
+            reminderToggle?.isChecked = isEnabled
+            reminderToggle?.setOnCheckedChangeListener { _, isChecked ->
+                reminderManager.setReminderEnabled(prayerName, isChecked)
+                alarmSubtitle?.text = if (isChecked) "Alarm 15 min before" else "Alarm off"
+                if (isChecked) {
+                    reminderManager.scheduleReminder(prayerName, prayerTime)
+                } else {
+                    reminderManager.cancelReminder(prayerName)
+                }
             }
         }
 
-        // Highlight active prayer card with white background and elevation
-        if (prayerName.equals(activePrayerName, ignoreCase = true)) {
+        // Highlight active prayer card with white background and elevation (unless it's Dhuhr on Friday)
+        if (!isDhuhrOnFriday && prayerName.equals(activePrayerName, ignoreCase = true)) {
             cardRoot?.setCardBackgroundColor(Color.WHITE)
             cardRoot?.cardElevation = 4f
         } else {

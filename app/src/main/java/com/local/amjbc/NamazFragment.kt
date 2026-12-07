@@ -474,6 +474,8 @@ class NamazFragment : Fragment() {
             }
         }
 
+        adapter?.isFriday = isFriday
+
         if (nextPrayerIndex != -1) {
             val isNextJumuah = (nextPrayerIndex == 1 && isFriday)
             val displayName = if (isNextJumuah) "Jumu'ah" else prayerNames[nextPrayerIndex]
