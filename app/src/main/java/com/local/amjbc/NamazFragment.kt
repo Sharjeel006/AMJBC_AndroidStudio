@@ -438,21 +438,41 @@ class NamazFragment : Fragment() {
 
         var nextPrayerIndex = -1
         var minDiff = Long.MAX_VALUE
+        var isOngoing = false
 
         val isFriday = c.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY
 
         val prayerNames = arrayOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
-        val statusLabels = arrayOf("Before Fajr", "After Fajr", "After Dhuhr", "After Asr", "After Maghrib")
+        val statusLabels = arrayOf(
+            "Before Fajr",
+            "After Fajr",
+            if (isFriday) "After Jumu'ah" else "After Dhuhr",
+            "After Asr",
+            "After Maghrib"
+        )
 
         for (i in 0 until 5) {
             try {
                 if (timings!!.size <= i) break
 
                 var timeStr = timings!![i]
+                var prayerEndTimeCal: Calendar? = null
+
                 if (i == 1 && isFriday) {
                     val jumaStr = juma_time?.text?.toString()
                     if (!jumaStr.isNullOrBlank() && jumaStr != "...") {
                         timeStr = jumaStr
+                    }
+                    if (timings!!.size > 2) {
+                        try {
+                            val asrTime = sdf.parse(timings!![2])
+                            if (asrTime != null) {
+                                prayerEndTimeCal = Calendar.getInstance().apply {
+                                    time = asrTime
+                                    set(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH))
+                                }
+                            }
+                        } catch (e: Exception) {}
                     }
                 }
 
@@ -462,11 +482,16 @@ class NamazFragment : Fragment() {
                 prayerCal.time = prayerTime
                 prayerCal.set(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH))
 
-                if (prayerCal.after(now)) {
-                    val diff = prayerCal.timeInMillis - now.timeInMillis
-                    if (diff < minDiff) {
+                val isUpcoming = prayerCal.after(now)
+                val isOngoingJumuah = (i == 1 && isFriday && !isUpcoming && prayerEndTimeCal != null && prayerEndTimeCal.after(now))
+
+                if (isUpcoming || isOngoingJumuah) {
+                    val diff = if (isUpcoming) prayerCal.timeInMillis - now.timeInMillis else 0L
+                    if (diff < minDiff || isOngoingJumuah) {
                         minDiff = diff
                         nextPrayerIndex = i
+                        isOngoing = isOngoingJumuah
+                        if (isOngoingJumuah) break
                     }
                 }
             } catch (e: Exception) {
@@ -490,18 +515,22 @@ class NamazFragment : Fragment() {
 
             tvNextPrayerName?.text = displayName
             tvNextPrayerTime?.text = displayTime
-            label?.text = "UPCOMING PRAYER"
+            label?.text = if (isOngoing) "ONGOING PRAYER" else "UPCOMING PRAYER"
             tvPrevPrayerStatus?.text = statusLabels[nextPrayerIndex]
             adapter?.setActivePrayer(prayerNames[nextPrayerIndex])
 
-            val totalMinutes = minDiff / (1000 * 60)
-            val hours = totalMinutes / 60
-            val minutes = totalMinutes % 60
-
-            if (hours > 0) {
-                tvNextPrayerCountdown?.text = "in ${hours}h ${minutes}m"
+            if (isOngoing) {
+                tvNextPrayerCountdown?.text = "Ongoing"
             } else {
-                tvNextPrayerCountdown?.text = "in ${minutes}m"
+                val totalMinutes = minDiff / (1000 * 60)
+                val hours = totalMinutes / 60
+                val minutes = totalMinutes % 60
+
+                if (hours > 0) {
+                    tvNextPrayerCountdown?.text = "in ${hours}h ${minutes}m"
+                } else {
+                    tvNextPrayerCountdown?.text = "in ${minutes}m"
+                }
             }
 
             updateProgressBar(nextPrayerIndex, now, sdf, isFriday)
