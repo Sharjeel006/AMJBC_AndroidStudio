@@ -20,7 +20,7 @@
     <item name="key_3" type="id" />
     <item name="key_4" type="id" />
 
-    <string name="version"><u>"Version: 5.0"</u></string>
+    <string name="version"><u>"Version: 20.6"</u></string>
 
     <string-array name="majalis">
         <item>Khudaam only</item>

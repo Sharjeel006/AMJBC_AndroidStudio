@@ -2305,7 +2305,7 @@
     <string name="title_ramzan">Ramadhan</string>
     <string name="update_downloaded_message">An update has been downloaded.</string>
     <string name="update_restart_action">Restart</string>
-    <string name="version"><u>"Version: 5.0"</u></string>
+    <string name="version"><u>"Version: 20.6"</u></string>
     <style name="AlertDialog.AppCompat" parent="Base.AlertDialog.AppCompat"/>
     <style name="AlertDialog.AppCompat.Light" parent="Base.AlertDialog.AppCompat.Light"/>
     <style name="Animation.AppCompat.Dialog" parent="Base.Animation.AppCompat.Dialog"/>
